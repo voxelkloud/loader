@@ -13,6 +13,8 @@
 // `defaults.ts` for why a module-scope register would be unsafe here.
 export { loadPointCloud, loadPointCloudSource } from "./load.js";
 export type { LoadedPointCloud, LoadPointCloudOptions } from "./load.js";
+export { loadPointClouds } from "./load-many.js";
+export type { LoadPointCloudsOptions } from "./load-many.js";
 export { FormatRegistry, formats } from "./registry.js";
 export { ensureDefaultFormats } from "./defaults.js";
 
