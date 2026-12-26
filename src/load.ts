@@ -1,4 +1,4 @@
-import { VoxelkloudError } from "@voxelkloud/core";
+import { VoxelkloudError, createTransport } from "@voxelkloud/core";
 import type {
   FetchLike,
   FormatProbe,
@@ -14,7 +14,6 @@ import { formats, noFormatMatched } from "./registry.js";
 
 // The global fetch MUST be wrapped, not passed by reference — an unbound
 // `fetch` throws "Illegal invocation" in browsers.
-const defaultFetch: FetchLike = (input, init) => globalThis.fetch(input, init);
 
 /** How sure a driver must be before the engine stops looking. */
 const DECISIVE = 2;
@@ -225,7 +224,7 @@ async function identify(
 ): Promise<{ format: PointCloudFormat; probe: FormatProbe | undefined }> {
   ensureDefaultFormats();
   const url = toAbsolute(input);
-  const doFetch = options.fetch ?? defaultFetch;
+  const doFetch = createTransport(options).fetch;
 
   if (options.format !== undefined) {
     const only = formats.all().find((f) => f.id === options.format);

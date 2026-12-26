@@ -73,4 +73,15 @@ const clouds = await loadPointClouds([urlA, urlB], { signal });
 All or none: if one fails, the others are aborted and whatever had opened is
 disposed. The trees you get back are yours to `dispose()`.
 
+## A server that goes quiet
+
+A request that receives nothing for 30 seconds fails with a `"network-error"`,
+and the viewer tries that node again. Only silence counts: a slow download that
+is still arriving is never cut. Pass `idleTimeoutMs` to change it, or `false` to
+wait for ever:
+
+```ts
+await loadPointCloud(url, { idleTimeoutMs: 60_000 });
+```
+
 MIT.
