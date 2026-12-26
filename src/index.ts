@@ -34,6 +34,7 @@ export type {
   AttributeRole,
   BoundingBox,
   ChildIndex,
+  DecodedPointData,
   FetchLike,
   FormatProbe,
   LoadSourceOptions,
@@ -53,59 +54,3 @@ export type {
   VoxelkloudErrorCode,
   VoxelkloudErrorOptions,
 } from "@voxelkloud/core";
-
-// ── Compatibility surface ───────────────────────────────────────────────────
-//
-// Everything below moved to @voxelkloud/format-potree and is re-exported here
-// so that existing code keeps resolving. Import it from the driver directly:
-// naming the format you depend on is the point of the split.
-export {
-  createHierarchy,
-  createPointDataRequest,
-  createPointLayout,
-  decodePointData,
-  decompressNodeBytes,
-  fetchNodeBytes,
-  loadHierarchy,
-  loadPointData,
-  parsePointCloudSource,
-  potreeFormat,
-  resolvePointCloudUrls,
-} from "@voxelkloud/format-potree";
-export type {
-  BrotliDecompress,
-  CreateHierarchyOptions,
-  DecodedArray,
-  DecodedAttribute,
-  DecodedColors,
-  DecodedPointData,
-  ExpandOptions,
-  GpuVertexFormat,
-  HierarchyChildren,
-  HierarchyChunkRef,
-  HierarchyFailure,
-  HierarchyMetadata,
-  HierarchyNode,
-  HierarchyNodeState,
-  HierarchyOptions,
-  HierarchyStats,
-  LoadHierarchyOptions,
-  LoadPointDataOptions,
-  NodeBytes,
-  OriginPolicy,
-  PointCloudEncoding,
-  PointCloudHierarchy,
-  PointCloudMetadata,
-  PointCloudSource,
-  PointCloudUrls,
-  PointCloudWarningCode,
-  PointDataOptions,
-  PointDataRequest,
-  PointFieldCodec,
-  PointFieldPlan,
-  PointNodeRef,
-  PointPositionFrame,
-  PointRecordLayout,
-  PositionFormat,
-  ScalarLane,
-} from "@voxelkloud/format-potree";

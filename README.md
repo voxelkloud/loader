@@ -64,4 +64,13 @@ format.id; // "potree-v2" | "copc" | "ept"
 view.addCloud(source, tree, openPoints);
 ```
 
+## Several at once
+
+```ts
+const clouds = await loadPointClouds([urlA, urlB], { signal });
+```
+
+All or none: if one fails, the others are aborted and whatever had opened is
+disposed. The trees you get back are yours to `dispose()`.
+
 MIT.
